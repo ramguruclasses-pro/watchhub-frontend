@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="500" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Strap Top -->
+  <rect x="110" y="0" width="80" height="120" rx="20" fill="#2c2c2c"/>
+  
+  <!-- Strap Bottom -->
+  <rect x="110" y="380" width="80" height="120" rx="20" fill="#2c2c2c"/>
+
+  <!-- Watch Body -->
+  <circle cx="150" cy="250" r="120" fill="#1a1a1a" stroke="#888" stroke-width="4"/>
+
+  <!-- Inner Dial -->
+  <circle cx="150" cy="250" r="100" fill="#111" stroke="#444" stroke-width="2"/>
+
+  <!-- Center Pin -->
+  <circle cx="150" cy="250" r="6" fill="#fff"/>
+
+  <!-- Hour Marks -->
+  <g stroke="#fff" stroke-width="3">
+    <line x1="150" y1="160" x2="150" y2="180"/>
+    <line x1="150" y1="320" x2="150" y2="340"/>
+    <line x1="60" y1="250" x2="80" y2="250"/>
+    <line x1="220" y1="250" x2="240" y2="250"/>
+  </g>
+
+  <!-- Minute Marks -->
+  <g stroke="#aaa" stroke-width="1">
+    <line x1="150" y1="155" x2="150" y2="165"/>
+    <line x1="195" y1="170" x2="190" y2="180"/>
+    <line x1="230" y1="205" x2="220" y2="210"/>
+    <line x1="245" y1="250" x2="235" y2="250"/>
+    <line x1="230" y1="295" x2="220" y2="290"/>
+    <line x1="195" y1="330" x2="190" y2="320"/>
+    <line x1="150" y1="345" x2="150" y2="335"/>
+    <line x1="105" y1="330" x2="110" y2="320"/>
+    <line x1="70" y1="295" x2="80" y2="290"/>
+    <line x1="55" y1="250" x2="65" y2="250"/>
+    <line x1="70" y1="205" x2="80" y2="210"/>
+    <line x1="105" y1="170" x2="110" y2="180"/>
+  </g>
+
+  <!-- Hour Hand -->
+  <line x1="150" y1="250" x2="150" y2="200" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Minute Hand -->
+  <line x1="150" y1="250" x2="200" y2="250" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Second Hand -->
+  <line x1="150" y1="250" x2="150" y2="180" stroke="#e63946" stroke-width="2"/>
+
+  <!-- Crown -->
+  <rect x="270" y="230" width="15" height="40" rx="5" fill="#888"/>
+
+  <!-- Glass Reflection -->
+  <ellipse cx="120" cy="200" rx="60" ry="30" fill="white" opacity="0.05"/>
+
+</svg>

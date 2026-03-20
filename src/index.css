@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─── */
+:root {
+  --gold-primary:   #D4AF37;
+  --gold-light:     #F5D76E;
+  --gold-dark:      #B8960C;
+  --gold-subtle:    rgba(212, 175, 55, 0.12);
+  --gold-border:    rgba(212, 175, 55, 0.3);
+
+  --bg-page:        #0a0a0a;
+  --bg-section:     #141414;
+  --bg-card:        #1f1f1f;
+  --bg-card-hover:  #2a2a2a;
+  --bg-input:       #1a1a1a;
+
+  --text-primary:   #f5f5f5;
+  --text-secondary: #bdbdbd;
+  --text-muted:     #757575;
+  --text-gold:      #D4AF37;
+
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-gold:    rgba(212, 175, 55, 0.3);
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  24px;
+
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-gold: 0 4px 24px rgba(212, 175, 55, 0.18);
+  --shadow-dark: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Base Reset ─── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-section);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: var(--text-primary);
+}
+
+/* ─── Utility Classes ─── */
+@layer components {
+
+  /* Gold button — primary CTA */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body font-medium text-sm tracking-wide transition-all duration-300;
+    background: var(--gold-primary);
+    color: #0a0a0a;
+    border: 1px solid transparent;
+  }
+  .btn-gold:hover {
+    background: var(--gold-light);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-1px);
+  }
+  .btn-gold:active {
+    transform: translateY(0);
+  }
+
+  /* Outline button — secondary */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body font-medium text-sm tracking-wide transition-all duration-300;
+    background: transparent;
+    color: var(--gold-primary);
+    border: 1px solid var(--gold-border);
+  }
+  .btn-outline:hover {
+    background: var(--gold-subtle);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-1px);
+  }
+
+  /* Ghost button — nav links */
+  .btn-ghost {
+    @apply inline-flex items-center gap-1 px-3 py-2 rounded-md font-body text-sm transition-all duration-200;
+    color: var(--text-secondary);
+  }
+  .btn-ghost:hover {
+    color: var(--gold-primary);
+    background: var(--gold-subtle);
+  }
+  .btn-ghost.active {
+    color: var(--gold-primary);
+  }
+
+  /* Card */
+  .card {
+    @apply rounded-xl overflow-hidden transition-all duration-300;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+  }
+  .card:hover {
+    border-color: var(--border-gold);
+    box-shadow: var(--shadow-gold);
+    transform: translateY(-4px);
+  }
+
+  /* Gold text */
+  .text-gold {
+    color: var(--gold-primary);
+  }
+
+  /* Gold divider */
+  .divider-gold {
+    @apply w-16 h-px my-4;
+    background: var(--gold-primary);
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply text-3xl md:text-4xl font-heading font-semibold mb-2;
+    color: var(--text-primary);
+  }
+  .section-subtitle {
+    @apply text-sm tracking-widest uppercase mb-4;
+    color: var(--gold-primary);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg text-sm outline-none transition-all duration-200;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+  }
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+  .input-field:focus {
+    border-color: var(--gold-border);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  }
+
+  /* Badge */
+  .badge-gold {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+    background: var(--gold-subtle);
+    color: var(--gold-primary);
+    border: 1px solid var(--gold-border);
+  }
+
+  /* Navbar link active indicator */
+  .nav-active {
+    color: var(--gold-primary) !important;
+    position: relative;
+  }
+  .nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold-primary);
+    border-radius: 1px;
+  }
+
+  /* Gold underline on hover */
+  .hover-underline-gold {
+    position: relative;
+  }
+  .hover-underline-gold::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold-primary);
+    transition: width var(--transition);
+  }
+  .hover-underline-gold:hover::after {
+    width: 100%;
+  }
+
+  /* Star rating */
+  .star-filled { color: var(--gold-primary); }
+  .star-empty  { color: var(--text-muted); }
+
+  /* Spinner */
+  .spinner {
+    @apply w-6 h-6 rounded-full border-2 animate-spin;
+    border-color: var(--gold-border);
+    border-top-color: var(--gold-primary);
+  }
+
+  /* Page wrapper */
+  .page-wrapper {
+    @apply min-h-screen;
+    background: var(--bg-page);
+  }
+
+  /* Container */
+  .container-watch {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
