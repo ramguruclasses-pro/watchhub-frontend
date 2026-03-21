@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const adminAPI = axios.create({
-  baseURL: "https://watchhub-backend-production.up.railway.app/api",
+  baseURL: "https://watchhub-backend-101.onrender.com/api",
 });
 
 adminAPI.interceptors.request.use((config) => {

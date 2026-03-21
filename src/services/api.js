@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://watchhub-backend-production.up.railway.app/api",
+  baseURL: "https://watchhub-backend-101.onrender.com/api",
   headers: { "Content-Type": "application/json" },
   timeout: 30000,
 });
