@@ -3,7 +3,7 @@ import axios from "axios";
 
 const AuthContext = createContext();
 
-const BASE = "http://localhost:5000/api";
+const BASE = "https://watchhub-backend-6.onrender.com/api";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -33,10 +33,11 @@ export function AuthProvider({ children }) {
     return res.data;
   };
 
-  // Logout
+  // Logout — fix: navigate to home
   const logout = () => {
     setUser(null);
     localStorage.removeItem("user");
+    window.location.href = "/";
   };
 
   return (
@@ -45,8 +46,8 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
-      isLoggedIn: !!user,        // ✅ Navbar ko chahiye tha
-      isAdmin: user?.isAdmin || false, // ✅ Navbar ko chahiye tha
+      isLoggedIn: !!user,
+      isAdmin: user?.isAdmin || false,
     }}>
       {children}
     </AuthContext.Provider>
