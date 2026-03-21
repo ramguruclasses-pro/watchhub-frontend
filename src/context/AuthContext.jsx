@@ -3,7 +3,7 @@ import axios from "axios";
 
 const AuthContext = createContext();
 
-const BASE = "https://watchhub-backend-6.onrender.com/api";
+const BASE = watchhub-backend-production.up.railway.app;
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
