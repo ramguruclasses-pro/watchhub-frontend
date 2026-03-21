@@ -1,12 +1,11 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  baseURL: "https://watchhub-backend-production.up.railway.app/api",
   headers: { "Content-Type": "application/json" },
   timeout: 30000,
 });
 
-// ✅ Token — user object se nikalo (AuthContext ka format)
 API.interceptors.request.use(
   (config) => {
     const user = JSON.parse(localStorage.getItem("user"));
@@ -18,7 +17,6 @@ API.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// 401 handle — logout karo
 API.interceptors.response.use(
   (response) => response,
   (error) => {
