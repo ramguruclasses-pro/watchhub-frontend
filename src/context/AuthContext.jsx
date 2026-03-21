@@ -3,7 +3,6 @@ import axios from "axios";
 
 const AuthContext = createContext();
 
-// ✅ Hardcoded — no env variable needed
 const BASE = "https://watchhub-backend-production.up.railway.app/api";
 
 export function AuthProvider({ children }) {
