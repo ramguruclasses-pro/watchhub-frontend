@@ -13,7 +13,7 @@ import ContactUs      from './pages/ContactUs.jsx'
 import UserDashboard  from './pages/UserDashboard.jsx'
 import Login          from './pages/Login.jsx'
 import Register       from './pages/Register.jsx'
-
+import EditProduct from './pages/EditProduct.jsx'
 // Admin pages
 import AdminLayout      from './pages/AdminLayout.jsx'
 import AdminDashboard   from './pages/AdminDashboard.jsx'
@@ -52,6 +52,7 @@ function App() {
                 <Route index                 element={<AdminDashboard />}  />
                 <Route path="products"       element={<AdminProducts />}   />
                 <Route path="add-product"    element={<AddProduct />}      />
+<Route path="edit-product/:id" element={<EditProduct />}   />
                 <Route path="categories"     element={<AdminCategories />} />
                 <Route path="add-category"   element={<AddCategory />}     />
                 <Route path="orders"         element={<AdminOrders />}     />
