@@ -3,7 +3,8 @@ import axios from "axios";
 
 const AuthContext = createContext();
 
-const BASE = watchhub-backend-production.up.railway.app;
+// ✅ FIX: proper string with https:// and /api
+const BASE = import.meta.env.VITE_API_URL || "https://watchhub-backend-production.up.railway.app/api";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -33,7 +34,7 @@ export function AuthProvider({ children }) {
     return res.data;
   };
 
-  // Logout — fix: navigate to home
+  // Logout
   const logout = () => {
     setUser(null);
     localStorage.removeItem("user");

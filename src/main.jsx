@@ -9,7 +9,5 @@ import { AuthProvider } from "./context/AuthContext";
 
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <AuthProvider>   {/* ✅ wrap karo */}
-    <App />
-  </AuthProvider>
+  <App />
 );
