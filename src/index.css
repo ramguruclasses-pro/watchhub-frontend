@@ -55,6 +55,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 /* ─── Typography ─── */
@@ -100,9 +101,8 @@ a {
 /* ─── Utility Classes ─── */
 @layer components {
 
-  /* Gold button — primary CTA */
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body font-medium text-sm tracking-wide transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-sm tracking-wide transition-all duration-300;
     background: var(--gold-primary);
     color: #0a0a0a;
     border: 1px solid transparent;
@@ -116,9 +116,8 @@ a {
     transform: translateY(0);
   }
 
-  /* Outline button — secondary */
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-body font-medium text-sm tracking-wide transition-all duration-300;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-sm tracking-wide transition-all duration-300;
     background: transparent;
     color: var(--gold-primary);
     border: 1px solid var(--gold-border);
@@ -129,9 +128,8 @@ a {
     transform: translateY(-1px);
   }
 
-  /* Ghost button — nav links */
   .btn-ghost {
-    @apply inline-flex items-center gap-1 px-3 py-2 rounded-md font-body text-sm transition-all duration-200;
+    @apply inline-flex items-center gap-1 px-3 py-2 rounded-md text-sm transition-all duration-200;
     color: var(--text-secondary);
   }
   .btn-ghost:hover {
@@ -142,7 +140,6 @@ a {
     color: var(--gold-primary);
   }
 
-  /* Card */
   .card {
     @apply rounded-xl overflow-hidden transition-all duration-300;
     background: var(--bg-card);
@@ -154,20 +151,17 @@ a {
     transform: translateY(-4px);
   }
 
-  /* Gold text */
   .text-gold {
     color: var(--gold-primary);
   }
 
-  /* Gold divider */
   .divider-gold {
     @apply w-16 h-px my-4;
     background: var(--gold-primary);
   }
 
-  /* Section heading */
   .section-title {
-    @apply text-3xl md:text-4xl font-heading font-semibold mb-2;
+    @apply text-3xl md:text-4xl font-semibold mb-2;
     color: var(--text-primary);
   }
   .section-subtitle {
@@ -176,7 +170,6 @@ a {
     font-family: 'DM Sans', sans-serif;
   }
 
-  /* Input field */
   .input-field {
     @apply w-full px-4 py-3 rounded-lg text-sm outline-none transition-all duration-200;
     background: var(--bg-input);
@@ -191,7 +184,6 @@ a {
     box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
   }
 
-  /* Badge */
   .badge-gold {
     @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
     background: var(--gold-subtle);
@@ -199,7 +191,6 @@ a {
     border: 1px solid var(--gold-border);
   }
 
-  /* Navbar link active indicator */
   .nav-active {
     color: var(--gold-primary) !important;
     position: relative;
@@ -215,7 +206,6 @@ a {
     border-radius: 1px;
   }
 
-  /* Gold underline on hover */
   .hover-underline-gold {
     position: relative;
   }
@@ -233,25 +223,262 @@ a {
     width: 100%;
   }
 
-  /* Star rating */
   .star-filled { color: var(--gold-primary); }
   .star-empty  { color: var(--text-muted); }
 
-  /* Spinner */
   .spinner {
     @apply w-6 h-6 rounded-full border-2 animate-spin;
     border-color: var(--gold-border);
     border-top-color: var(--gold-primary);
   }
 
-  /* Page wrapper */
   .page-wrapper {
     @apply min-h-screen;
     background: var(--bg-page);
   }
 
-  /* Container */
   .container-watch {
     @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE RESPONSIVE
+═══════════════════════════════════════════ */
+
+/* ── Tablets & phones (max 768px) ── */
+@media (max-width: 768px) {
+
+  /* Prevent horizontal scroll */
+  * { max-width: 100%; }
+  img { max-width: 100%; height: auto; }
+
+  /* ── Container padding ── */
+  .container-watch {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* ── Hero Slider — single column ── */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    padding: 2rem 1rem !important;
+    gap: 2rem !important;
+  }
+
+  /* Hide watch face SVG on mobile */
+  .hero-watch-col {
+    display: none !important;
+  }
+
+  /* Hero title smaller */
+  .hero-title {
+    font-size: clamp(1.8rem, 7vw, 2.8rem) !important;
+  }
+
+  /* Hero buttons — stack */
+  .hero-buttons {
+    flex-direction: column !important;
+  }
+  .hero-buttons button, .hero-buttons a {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Hero stats — wrap */
+  .hero-stats {
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* ── Brands section ── */
+  .brands-section {
+    padding: 36px 0 !important;
+  }
+
+  /* ── Stats grid — 2 columns ── */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  .stats-grid > div {
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-default) !important;
+  }
+
+  /* ── Categories grid — 2 columns ── */
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* ── Products grid — 2 columns ── */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* ── Reviews grid — 1 column ── */
+  .reviews-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Section padding ── */
+  .section-padding {
+    padding: 60px 0 !important;
+  }
+
+  /* ── Product Detail — stack ── */
+  .product-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Cart grid — stack ── */
+  .cart-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Checkout grid — stack ── */
+  .checkout-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Footer grid — 2 columns ── */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+
+  /* ── Admin sidebar — hide ── */
+  .admin-sidebar {
+    display: none !important;
+  }
+  .admin-main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  /* ── Admin table — hide less important cols ── */
+  .hide-mobile {
+    display: none !important;
+  }
+
+  /* ── Modal — full width ── */
+  .modal-box {
+    max-width: 95vw !important;
+    margin: 0 auto !important;
+    border-radius: 12px !important;
+  }
+
+  /* ── Buttons — full width on mobile ── */
+  .btn-full-mobile {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* ── Navbar — hide desktop links ── */
+  .nav-desktop {
+    display: none !important;
+  }
+
+  /* ── Filter panel — full width ── */
+  .filter-panel {
+    width: 100% !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 999 !important;
+    border-radius: 16px 16px 0 0 !important;
+    max-height: 80vh !important;
+    overflow-y: auto !important;
+  }
+
+  /* ── Shop grid — 2 columns ── */
+  .shop-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* ── UserDashboard — stack tabs ── */
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Slider arrows smaller ── */
+  .slider-arrow {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  /* ── Hide counter on slider ── */
+  .slider-counter {
+    display: none !important;
+  }
+
+  /* ── Section heading smaller ── */
+  .section-heading h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem) !important;
+  }
+}
+
+/* ── Small phones (max 480px) ── */
+@media (max-width: 480px) {
+
+  html { font-size: 14px; }
+
+  /* Single column products on very small screens */
+  .products-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Single column shop */
+  .shop-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Footer — single column */
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Buttons full width */
+  .btn-gold, .btn-outline {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Admin padding reduce */
+  .admin-page {
+    padding: 1rem !important;
+  }
+
+  /* Reduce section padding */
+  .section-padding {
+    padding: 40px 0 !important;
+  }
+}
+
+/* ── Large tablets (768px - 1024px) ── */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* Products — 3 columns */
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  /* Shop — 3 columns */
+  .shop-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  /* Hero — reduce padding */
+  .hero-grid {
+    padding: 3rem 2rem !important;
+    gap: 2rem !important;
+  }
+
+  /* Footer — 2 columns */
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 }
