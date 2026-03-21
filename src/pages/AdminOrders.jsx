@@ -33,11 +33,12 @@ export default function AdminOrders() {
 
       <div className="rounded-2xl overflow-hidden" style={{background:"rgba(255,255,255,0.03)", border:"1px solid rgba(255,255,255,0.07)"}}>
         <div className="grid grid-cols-12 px-6 py-3" style={{background:"rgba(255,255,255,0.02)", borderBottom:"1px solid rgba(255,255,255,0.06)"}}>
-          <span className="col-span-4 text-xs font-semibold text-gray-600 uppercase tracking-wider">Customer</span>
+          <span className="col-span-3 text-xs font-semibold text-gray-600 uppercase tracking-wider">Customer</span>
+          <span className="col-span-3 text-xs font-semibold text-gray-600 uppercase tracking-wider">Address & Phone</span>
           <span className="col-span-2 text-xs font-semibold text-gray-600 uppercase tracking-wider">Amount</span>
-          <span className="col-span-2 text-xs font-semibold text-gray-600 uppercase tracking-wider">Items</span>
+          <span className="col-span-1 text-xs font-semibold text-gray-600 uppercase tracking-wider">Items</span>
           <span className="col-span-2 text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</span>
-          <span className="col-span-2 text-xs font-semibold text-gray-600 uppercase tracking-wider text-right">Action</span>
+          <span className="col-span-1 text-xs font-semibold text-gray-600 uppercase tracking-wider text-right">Action</span>
         </div>
 
         {orders.length === 0 ? (
@@ -53,7 +54,9 @@ export default function AdminOrders() {
               <div key={o._id} className={`grid grid-cols-12 items-center px-6 py-4 transition-colors duration-150 ${i !== orders.length - 1 ? "border-b border-white/[0.05]" : ""}`}
                 onMouseEnter={e=>e.currentTarget.style.background="rgba(245,200,66,0.03)"}
                 onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
-                <div className="col-span-4 flex items-center gap-3">
+
+                {/* Customer */}
+                <div className="col-span-3 flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-gray-400 flex-shrink-0" style={{background:"rgba(255,255,255,0.05)", border:"1px solid rgba(255,255,255,0.1)"}}>
                     {o.user?.name?.charAt(0).toUpperCase() || "?"}
                   </div>
@@ -62,16 +65,41 @@ export default function AdminOrders() {
                     <p className="text-xs text-gray-600 truncate">{o.user?.email}</p>
                   </div>
                 </div>
+
+                {/* ✅ Address & Phone — naya column */}
+                <div className="col-span-3 min-w-0">
+                  {o.shippingAddress?.address ? (
+                    <>
+                      <p className="text-xs text-gray-400 truncate">
+                        {o.shippingAddress.address}, {o.shippingAddress.city}
+                      </p>
+                      <p className="text-xs text-gray-600 truncate">
+                        {o.shippingAddress.pincode && `PIN: ${o.shippingAddress.pincode} · `}
+                        {o.shippingAddress.phone && `📞 ${o.shippingAddress.phone}`}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-xs text-gray-700">—</p>
+                  )}
+                </div>
+
+                {/* Amount */}
                 <div className="col-span-2">
                   <span className="text-sm font-bold text-amber-400">₹{o.totalPrice}</span>
                 </div>
-                <div className="col-span-2">
+
+                {/* Items */}
+                <div className="col-span-1">
                   <span className="text-sm text-gray-500">{o.orderItems?.length || 0} items</span>
                 </div>
+
+                {/* Status */}
                 <div className="col-span-2">
                   <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${cls}`}>{status}</span>
                 </div>
-                <div className="col-span-2 flex justify-end">
+
+                {/* Action */}
+                <div className="col-span-1 flex justify-end">
                   <button onClick={() => setEditing(o)} className="text-xs font-semibold text-indigo-400 hover:text-white bg-indigo-500/10 hover:bg-indigo-500 px-3 py-1.5 rounded-lg transition-all duration-200">Update</button>
                 </div>
               </div>
@@ -80,7 +108,7 @@ export default function AdminOrders() {
         )}
       </div>
 
-      {/* Modal */}
+      {/* Modal — same as before */}
       {editing && (
         <div className="fixed inset-0 flex items-center justify-center z-50 px-4" style={{background:"rgba(0,0,0,0.6)", backdropFilter:"blur(4px)"}}>
           <div className="rounded-2xl shadow-2xl w-full max-w-sm p-6" style={{background:"#1a1d27", border:"1px solid rgba(212,160,23,0.25)"}}>
