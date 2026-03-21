@@ -66,11 +66,13 @@ function Cart() {
               </button>
             </div>
           ) : (
-            <div style={{ display:'grid', gridTemplateColumns:'1fr 360px', gap:'32px', alignItems:'start' }}>
+            // ✅ cart-grid class added — stacks on mobile
+            <div className="cart-grid" style={{ display:'grid', gridTemplateColumns:'1fr 360px', gap:'32px', alignItems:'start' }}>
 
               {/* Cart Items */}
               <div>
-                <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 40px', gap:'16px', padding:'0 0 12px', borderBottom:'1px solid var(--border-default)', marginBottom:'16px' }}>
+                {/* ✅ cart-table-header — hidden on mobile */}
+                <div className="cart-table-header" style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 40px', gap:'16px', padding:'0 0 12px', borderBottom:'1px solid var(--border-default)', marginBottom:'16px' }}>
                   {['Product','Quantity','Subtotal',''].map(h=>(
                     <span key={h} style={{ fontSize:'0.7rem', letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--text-muted)', fontFamily:'DM Sans, sans-serif', fontWeight:600 }}>{h}</span>
                   ))}
@@ -78,7 +80,8 @@ function Cart() {
 
                 <div style={{ display:'flex', flexDirection:'column', gap:'0' }}>
                   {cartItems.map((item) => (
-                    <div key={item._id} style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 40px', gap:'16px', padding:'20px 0', borderBottom:'1px solid var(--border-default)', alignItems:'center', animation:'fadeIn 0.3s ease' }}>
+                    // ✅ cart-item class added
+                    <div key={item._id} className="cart-item" style={{ display:'grid', gridTemplateColumns:'2fr 1fr 1fr 40px', gap:'16px', padding:'20px 0', borderBottom:'1px solid var(--border-default)', alignItems:'center', animation:'fadeIn 0.3s ease' }}>
 
                       {/* Product info */}
                       <div style={{ display:'flex', alignItems:'center', gap:'16px' }}>

@@ -58,7 +58,6 @@ function ProductCard({ product }) {
         boxShadow:hovered?'var(--shadow-gold)':'none',
       }}
     >
-      {/* Image area */}
       <div style={{
         position:'relative', height:'200px',
         background:hovered?'#1e1a0f':'#161612',
@@ -73,7 +72,6 @@ function ProductCard({ product }) {
           />
         ) : null}
 
-        {/* Fallback SVG watch */}
         <div style={{ display: product.image ? 'none' : 'flex', alignItems:'center', justifyContent:'center', width:'100%', height:'100%', position:'absolute', inset:0 }}>
           <svg width="105" height="105" viewBox="0 0 120 120">
             <rect x="50" y="4"   width="20" height="12" rx="3" fill="none" stroke="var(--gold-primary)" strokeWidth="0.8" strokeOpacity="0.4"/>
@@ -102,7 +100,6 @@ function ProductCard({ product }) {
         )}
       </div>
 
-      {/* Body */}
       <div style={{ padding:'14px' }}>
         <div style={{ fontSize:'0.66rem', letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--gold-primary)', fontFamily:'DM Sans, sans-serif', marginBottom:'4px' }}>
           {categoryName}
@@ -153,7 +150,6 @@ function Shop() {
   const navigate       = useNavigate()
   const [searchParams] = useSearchParams()
 
-  // ✅ Real products from backend
   const [allProducts,  setAllProducts]  = useState([])
   const [categories,   setCategories]   = useState([])
   const [loading,      setLoading]      = useState(true)
@@ -163,10 +159,8 @@ function Shop() {
   const [sortBy,       setSortBy]       = useState('newest')
   const [activeCategory, setActiveCategory] = useState('All')
   const [showLogin,    setShowLogin]    = useState(false)
-  const [showFilter,   setShowFilter]   = useState(false)
   const [filters,      setFilters]      = useState({ minRating:0, onSaleOnly:false })
 
-  // ✅ Fetch products + categories from backend
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -185,13 +179,11 @@ function Shop() {
     fetchData()
   }, [])
 
-  // Sync category from URL param
   useEffect(() => {
     const cat = searchParams.get('category')
     if (cat) setActiveCategory(cat.charAt(0).toUpperCase() + cat.slice(1))
   }, [searchParams])
 
-  // Filter + sort
   const filteredProducts = useMemo(() => {
     let result = [...allProducts]
 
@@ -266,8 +258,8 @@ function Shop() {
       <div style={{ background:'var(--bg-page)', padding:'40px 0 80px' }}>
         <div className="container-watch">
 
-          {/* Search + Sort */}
-          <div style={{ display:'flex', gap:'12px', flexWrap:'wrap', alignItems:'center', marginBottom:'28px' }}>
+          {/* ✅ Search + Sort — stack on mobile */}
+          <div className="shop-search-bar" style={{ display:'flex', gap:'12px', flexWrap:'wrap', alignItems:'center', marginBottom:'28px' }}>
             <form onSubmit={handleSearch} style={{ display:'flex', flex:'1', minWidth:'220px' }}>
               <input
                 type="text" placeholder="Search watches..."
@@ -282,22 +274,23 @@ function Shop() {
             </form>
 
             <select value={sortBy} onChange={e=>setSortBy(e.target.value)}
-              style={{ padding:'11px 14px', borderRadius:'8px', border:'1px solid var(--border-default)', background:'var(--bg-card)', color:'var(--text-secondary)', fontSize:'0.85rem', fontFamily:'DM Sans, sans-serif', cursor:'pointer', outline:'none' }}>
+              style={{ padding:'11px 14px', borderRadius:'8px', border:'1px solid var(--border-default)', background:'var(--bg-card)', color:'var(--text-secondary)', fontSize:'0.85rem', fontFamily:'DM Sans, sans-serif', cursor:'pointer', outline:'none', minWidth:'160px' }}>
               {SORT_OPTIONS.map(o=><option key={o.value} value={o.value} style={{ background:'var(--bg-card)' }}>{o.label}</option>)}
             </select>
           </div>
 
-          {/* Category Tabs */}
-          <div style={{ display:'flex', gap:'8px', flexWrap:'wrap', marginBottom:'32px' }}>
+          {/* ✅ Category Tabs — scrollable on mobile */}
+          <div className="shop-category-tabs" style={{ display:'flex', gap:'8px', flexWrap:'wrap', marginBottom:'32px', overflowX:'auto', paddingBottom:'4px' }}>
             {categoryTabs.map(cat=>(
               <button key={cat} onClick={()=>setActiveCategory(cat)}
                 style={{
-                  padding:'8px 18px', borderRadius:'20px',
+                  padding:'8px 18px', borderRadius:'20px', whiteSpace:'nowrap',
                   border:`1px solid ${activeCategory===cat?'var(--gold-primary)':'var(--border-default)'}`,
                   background:activeCategory===cat?'var(--gold-primary)':'transparent',
                   color:activeCategory===cat?'#0a0a0a':'var(--text-secondary)',
                   fontSize:'0.82rem', fontWeight:activeCategory===cat?600:400,
                   fontFamily:'DM Sans, sans-serif', cursor:'pointer', transition:'all 0.2s',
+                  flexShrink:0,
                 }}
                 onMouseEnter={e=>{ if(activeCategory!==cat){ e.currentTarget.style.borderColor='var(--border-gold)'; e.currentTarget.style.color='var(--gold-primary)' }}}
                 onMouseLeave={e=>{ if(activeCategory!==cat){ e.currentTarget.style.borderColor='var(--border-default)'; e.currentTarget.style.color='var(--text-secondary)' }}}>
@@ -306,13 +299,13 @@ function Shop() {
             ))}
             {search && (
               <button onClick={()=>{ setSearch(''); setSearchInput('') }}
-                style={{ padding:'8px 14px', borderRadius:'20px', border:'1px solid rgba(232,93,4,0.4)', background:'rgba(232,93,4,0.1)', color:'#E85D04', fontSize:'0.8rem', fontFamily:'DM Sans, sans-serif', cursor:'pointer', display:'flex', alignItems:'center', gap:'6px' }}>
+                style={{ padding:'8px 14px', borderRadius:'20px', border:'1px solid rgba(232,93,4,0.4)', background:'rgba(232,93,4,0.1)', color:'#E85D04', fontSize:'0.8rem', fontFamily:'DM Sans, sans-serif', cursor:'pointer', display:'flex', alignItems:'center', gap:'6px', flexShrink:0 }}>
                 ✕ Clear: "{search}"
               </button>
             )}
           </div>
 
-          {/* Products Grid */}
+          {/* ✅ Products Grid — shop-grid class added */}
           {allProducts.length === 0 ? (
             <div style={{ textAlign:'center', padding:'80px 20px' }}>
               <div style={{ fontSize:'3rem', marginBottom:'16px' }}>📦</div>
@@ -322,7 +315,7 @@ function Shop() {
               </p>
             </div>
           ) : filteredProducts.length > 0 ? (
-            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(230px, 1fr))', gap:'24px' }}>
+            <div className="shop-grid" style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(230px, 1fr))', gap:'24px' }}>
               {filteredProducts.map(p=><ProductCard key={p._id} product={p}/>)}
             </div>
           ) : (
