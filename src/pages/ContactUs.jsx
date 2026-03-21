@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import { useLoginModal } from '../utils/useLoginModal.jsx'
+import API from '../services/api.js'
 
 // ─── Contact Info Items ───────────────────────────────────────────────
 const INFO = [
@@ -46,22 +47,28 @@ const INFO = [
 function ContactUs() {
   const { openModal, ModalComponent } = useLoginModal()
 
-  const [form, setForm] = useState({ name:'', email:'', subject:'', message:'' })
-  const [sending,  setSending]  = useState(false)
-  const [sent,     setSent]     = useState(false)
-  const [focused,  setFocused]  = useState('')
+  const [form,    setForm]    = useState({ name:'', email:'', subject:'', message:'' })
+  const [sending, setSending] = useState(false)
+  const [sent,    setSent]    = useState(false)
+  const [error,   setError]   = useState('')
+  const [focused, setFocused] = useState('')
 
   const upd = (field) => (e) => setForm(p => ({ ...p, [field]: e.target.value }))
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setSending(true)
-    // Replace with real API call: await api.post('/contact', form)
-    await new Promise(r => setTimeout(r, 1200))
-    setSending(false)
-    setSent(true)
-    setForm({ name:'', email:'', subject:'', message:'' })
-    setTimeout(() => setSent(false), 4000)
+    setError('')
+    try {
+      await API.post('/contact', form)
+      setSent(true)
+      setForm({ name:'', email:'', subject:'', message:'' })
+      setTimeout(() => setSent(false), 4000)
+    } catch (err) {
+      setError('Message send nahi hua. Dobara try karo.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const inputBase = (field) => ({
@@ -191,6 +198,18 @@ function ContactUs() {
                 }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                   Message sent! We'll get back to you within 24 hours.
+                </div>
+              )}
+
+              {/* Error banner */}
+              {error && (
+                <div style={{
+                  padding: '12px 16px', borderRadius: '10px',
+                  background: 'rgba(255,0,0,0.08)', border: '1px solid #ef4444',
+                  color: '#ff6b6b', fontSize: '0.84rem',
+                  fontFamily: 'DM Sans, sans-serif', marginBottom: '20px',
+                }}>
+                  {error}
                 </div>
               )}
 

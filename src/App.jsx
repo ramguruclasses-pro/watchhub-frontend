@@ -13,7 +13,8 @@ import ContactUs      from './pages/ContactUs.jsx'
 import UserDashboard  from './pages/UserDashboard.jsx'
 import Login          from './pages/Login.jsx'
 import Register       from './pages/Register.jsx'
-import EditProduct from './pages/EditProduct.jsx'
+import EditProduct    from './pages/EditProduct.jsx'
+
 // Admin pages
 import AdminLayout      from './pages/AdminLayout.jsx'
 import AdminDashboard   from './pages/AdminDashboard.jsx'
@@ -22,6 +23,7 @@ import AddProduct       from './pages/AddProduct.jsx'
 import AdminCategories  from './pages/AdminCategories.jsx'
 import AddCategory      from './pages/AddCategory.jsx'
 import AdminOrders      from './pages/AdminOrders.jsx'
+import AdminMessages    from './pages/AdminMessages.jsx'
 
 function App() {
   return (
@@ -49,13 +51,14 @@ function App() {
             {/* ── Protected: admin only ── */}
             <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
               <Route path="/admin" element={<AdminLayout />}>
-                <Route index                 element={<AdminDashboard />}  />
-                <Route path="products"       element={<AdminProducts />}   />
-                <Route path="add-product"    element={<AddProduct />}      />
-<Route path="edit-product/:id" element={<EditProduct />}   />
-                <Route path="categories"     element={<AdminCategories />} />
-                <Route path="add-category"   element={<AddCategory />}     />
-                <Route path="orders"         element={<AdminOrders />}     />
+                <Route index                   element={<AdminDashboard />}  />
+                <Route path="products"         element={<AdminProducts />}   />
+                <Route path="add-product"      element={<AddProduct />}      />
+                <Route path="edit-product/:id" element={<EditProduct />}     />
+                <Route path="categories"       element={<AdminCategories />} />
+                <Route path="add-category"     element={<AddCategory />}     />
+                <Route path="orders"           element={<AdminOrders />}     />
+                <Route path="messages"         element={<AdminMessages />}   />
               </Route>
             </Route>
 
